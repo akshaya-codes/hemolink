@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: bloodbank
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bloodbank_dev}
+      POSTGRES_DB: bloodbank
+    volumes:
+      - pg_data:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U bloodbank -d bloodbank']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  mongodb:
+    image: mongo:7.0
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: [CMD, mongosh, --quiet, --eval, "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build: .
+    ports:
+      - '127.0.0.1:8000:8000'
+    environment:
+      DATABASE_URL: postgres://bloodbank:${POSTGRES_PASSWORD:-bloodbank_dev}@postgres:5432/bloodbank
+      MONGODB_URI: mongodb://mongodb:27017/bloodbank
+      APP_ORIGIN: http://localhost:8000
+      DEMO_SEED: 'true'
+      HOST: 0.0.0.0
+      COOKIE_SECURE: 'false'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          CMD,
+          node,
+          -e,
+          "fetch('http://127.0.0.1:8000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  pg_data:
+  mongo_data:

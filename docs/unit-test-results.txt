@@ -1,0 +1,16 @@
+✔ password hashing salts and verifies without storing plaintext (325.5229ms)
+✔ dispatch validation rejects invalid groups, fractions, zero and injected keys (7.035ms)
+✔ dates and expiry ordering are validated (4.9424ms)
+✔ GeoJSON coordinate bounds reject inverted or invalid locations (2.8688ms)
+✔ health flags accept optional fields without declaring eligibility (1.3669ms)
+✔ haversine distance uses longitude-latitude order (0.3934ms)
+✔ phone masking and constant-time token comparisons (1.0284ms)
+✔ hospital validation requires coordinates and contact (2.3921ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 926.0665

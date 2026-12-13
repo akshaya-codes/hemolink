@@ -1,0 +1,57 @@
+✔ the exact specification FEFO query is retained (1651.2719ms)
+✔ real PostgreSQL FEFO commits units, request and audit atomically (962.2209ms)
+✔ shortage rolls back all partial inventory and searches real MongoDB within 10 km (894.4129ms)
+✔ no donor at 10 km expands the real geospatial query to 25 km (895.3268ms)
+✔ no available matching donors within 25 km is explicit (1150.8683ms)
+✔ expired units are excluded even before the scheduled job (1078.68ms)
+✔ two simultaneous hospitals cannot dispatch the last unit twice (1181.5906ms)
+✔ two simultaneous requests with adequate stock both succeed (1023.9668ms)
+✔ idempotent replay returns original allocation without deducting more units (984.9959ms)
+✔ simultaneous retries of the same key allocate only once (1172.9575ms)
+✔ reusing a key with different quantity is rejected (1256.8433ms)
+[7b4d0f8f-6207-4d94-a90d-0e9ac39a27fb] error: test fault
+    at .\node_modules\.pnpm\pg@8.23.1\node_modules\pg\lib\client.js:694:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async dispatchBlood (file:///./server/dispatch.mjs:87:9)
+    at async file:///./server/app.mjs:239:20 {
+  length: 127,
+  severity: 'ERROR',
+  code: 'P0001',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: 'PL/pgSQL function test_reject_audit() line 1 at RAISE',
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'pl_exec.c',
+  line: '3923',
+  routine: 'exec_stmt_raise'
+}
+✔ failure while inserting dispensing audit rolls back stock (1180.8844ms)
+Donor matching failed: simulated Mongo outage
+✔ MongoDB failure after rollback preserves stock and exposes retry path (1287.1684ms)
+✔ simulated alerts are recorded once and never sent externally (1104.148ms)
+✔ current consent revocation prevents an alert despite a cached match (1060.8538ms)
+✔ viewer role cannot write and sees masked donor contact without health data (989.5825ms)
+✔ authentication, session invalidation and CSRF are enforced (492.4104ms)
+✔ expired session cannot read inventory (428.9878ms)
+✔ cross-origin requests and malformed payloads are rejected (444.0608ms)
+✔ receipt of multiple units writes unique barcodes and audit (523.7619ms)
+✔ quarantine excludes units, release restores them, dispatch remains irreversible (608.4838ms)
+✔ MongoDB donor CRUD validates coordinates and creates a real 2dsphere index (459.3943ms)
+✔ hospital management is admin-only and preserves request history (443.7304ms)
+✔ PostgreSQL foreign keys and unique dispensing index reject corruption (447.0974ms)
+✔ inventory, reports, history, exports and health reflect committed workflow (477.5544ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29010.444

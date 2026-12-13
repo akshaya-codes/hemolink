@@ -1,0 +1,20 @@
+FROM node:22-alpine AS build
+WORKDIR /app
+RUN corepack enable && corepack prepare pnpm@11.25.0 --activate
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY . .
+RUN pnpm build
+FROM node:22-alpine
+WORKDIR /app
+RUN corepack enable && corepack prepare pnpm@11.25.0 --activate
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --prod --frozen-lockfile
+COPY --from=build /app/dist ./dist
+COPY server ./server
+COPY scripts/seed.mjs ./scripts/seed.mjs
+COPY database ./database
+USER node
+ENV HOST=0.0.0.0 PORT=8000 NODE_ENV=production
+EXPOSE 8000
+CMD ["node","server/index.mjs"]

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HemoLink · Database Browser</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f6fa;
+        color: #182333;
+        font:
+          15px system-ui,
+          sans-serif;
+      }
+      header {
+        padding: 25px 32px;
+        background: #192a42;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      h1 {
+        margin: 0;
+        font-size: 25px;
+      }
+      header p {
+        color: #c5d2e6;
+        margin: 7px 0 0;
+      }
+      header a {
+        color: white;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        min-height: 85vh;
+      }
+      aside {
+        padding: 24px;
+        background: white;
+        border-right: 1px solid #dde3ec;
+      }
+      aside h2 {
+        font-size: 14px;
+        color: #536780;
+        margin: 23px 0 10px;
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid #d1d9e6;
+        border-radius: 7px;
+        padding: 10px 13px;
+        background: white;
+        color: #203149;
+        text-align: left;
+        font: inherit;
+      }
+      aside button {
+        width: 100%;
+        margin: 4px 0;
+        display: flex;
+        justify-content: space-between;
+      }
+      button:hover,
+      button.active {
+        background: #e9efff;
+        border-color: #496acb;
+      }
+      .badge {
+        font-size: 12px;
+        color: #536780;
+      }
+      main {
+        padding: 28px;
+        min-width: 0;
+      }
+      h2 {
+        margin: 0 0 8px;
+      }
+      #description {
+        color: #52647a;
+        margin-bottom: 20px;
+      }
+      .tools {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #142238;
+        color: #dbe7ff;
+        padding: 18px;
+        border-radius: 9px;
+        font:
+          13px/1.6 Consolas,
+          monospace;
+        max-height: 370px;
+        overflow: auto;
+      }
+      .table-wrap {
+        background: white;
+        border: 1px solid #dce2eb;
+        border-radius: 9px;
+        overflow: auto;
+        max-height: 65vh;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #e7ebf1;
+        text-align: left;
+        vertical-align: top;
+        min-width: 100px;
+        max-width: 450px;
+        overflow-wrap: anywhere;
+      }
+      td {
+        white-space: pre-wrap;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #eaf0f8;
+        z-index: 1;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 15px 0;
+      }
+      #notice {
+        font-size: 13px;
+        color: #52647a;
+        margin-top: 12px;
+      }
+      .status {
+        font-size: 13px;
+        padding: 10px;
+        background: #e2f3ed;
+        color: #176847;
+        border-radius: 6px;
+        margin-bottom: 20px;
+      }
+      @media (max-width: 800px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          border-bottom: 1px solid #ddd;
+        }
+        header {
+          display: block;
+        }
+        main {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>HemoLink Database Browser</h1>
+        <p>Live database records · Read-only DBMS demonstration</p>
+        <p class="badge">
+          PostgreSQL stores inventory, hospitals, requests and audit history. MongoDB stores donor
+          documents and location indexes.
+        </p>
+      </div>
+      <a href="http://127.0.0.1:8000" target="_blank" rel="noopener">Open project site ↗</a>
+    </header>
+    <div class="layout">
+      <aside>
+        <div class="status" id="status">Connecting to databases…</div>
+        <h2>POSTGRESQL · postgres :55432</h2>
+        <div id="postgres"></div>
+        <h2>MONGODB · bloodbank :57017</h2>
+        <div id="mongo"></div>
+        <p class="badge">Persistent local storage for inventory records and donor documents.</p>
+        <button id="refresh">Refresh database list</button>
+      </aside>
+      <main>
+        <h2 id="heading">Database records</h2>
+        <div id="description">Choose a table or collection.</div>
+        <div class="tools">
+          <button id="reload">Refresh records</button
+          ><button id="nearby">Run MongoDB nearby donor query</button
+          ><button id="evidence">Show dispatch JOIN evidence</button
+          ><label><input type="checkbox" id="live" /> Auto-refresh every 5 seconds</label>
+        </div>
+        <h3 id="query-title">Executed read query</h3>
+        <p class="badge" id="query-note"></p>
+        <pre id="query"></pre>
+        <div id="records" class="table-wrap"></div>
+        <div id="notice"></div>
+        <details>
+          <summary>Table columns / document fields</summary>
+          <pre id="columns"></pre>
+        </details>
+        <details open>
+          <summary>Indexes</summary>
+          <pre id="indexes"></pre>
+        </details>
+        <details>
+          <summary>SQL constraints / donor validation</summary>
+          <pre id="constraints"></pre>
+        </details>
+      </main>
+    </div>
+    <script>
+      let current = { kind: 'postgres', name: 'blood_bags', nearby: false };
+      let loading = false,
+        generation = 0;
+      const el = (id) => document.getElementById(id);
+      const format = (v) =>
+        v === null ? 'NULL' : typeof v === 'object' ? JSON.stringify(v, null, 2) : String(v);
+      async function get(url) {
+        const r = await fetch(url);
+        const d = await r.json();
+        if (!r.ok) throw Error(d.error || 'Database unavailable');
+        return d;
+      }
+      async function catalog() {
+        try {
+          const data = await get('/api/catalog');
+          for (const kind of ['postgres', 'mongo']) {
+            el(kind).replaceChildren();
+            for (const item of data[kind]) {
+              const b = document.createElement('button');
+              b.textContent = item.name;
+              const count = document.createElement('span');
+              count.className = 'badge';
+              count.textContent = item.count;
+              b.append(count);
+              b.onclick = () => load(kind, item.name);
+              el(kind).append(b);
+            }
+          }
+          el('status').textContent = 'Both databases connected · read-only';
+        } catch (e) {
+          el('status').textContent = e.message;
+        }
+      }
+      async function load(kind, name, nearby = false) {
+        const ticket = ++generation;
+        current = { kind, name, nearby };
+        loading = true;
+        el('heading').textContent =
+          (kind === 'evidence'
+            ? 'PostgreSQL / JOIN evidence / '
+            : kind === 'postgres'
+              ? 'PostgreSQL / public / '
+              : 'MongoDB / bloodbank / ') + name;
+        el('description').textContent =
+          kind === 'evidence'
+            ? 'Live SQL JOIN and grouping across requests, hospitals, audit_events and blood_bags. Compare each request with its dispensing events and barcodes.'
+            : kind === 'postgres'
+              ? 'Live relational records with actual column types, primary/foreign keys, checks, uniqueness and indexes.'
+              : 'Live donor documents, including nested health flags and GeoJSON locations. MongoDB uses longitude, latitude order.';
+        el('notice').textContent = 'Loading…';
+        try {
+          const data = await get(
+            kind === 'evidence'
+              ? '/api/evidence/dispatch'
+              : nearby
+                ? '/api/mongo/nearby'
+                : '/api/' + kind + '/' + name,
+          );
+          if (ticket !== generation) return;
+          el('query-title').textContent = 'Executed read query';
+          el('query-note').textContent =
+            kind === 'mongo'
+              ? 'This query reads the actual MongoDB donors collection.'
+              : 'This SQL query reads the actual PostgreSQL database. The browser is read-only.';
+          el('query').textContent = data.query;
+          const rows = data.rows;
+          const keys = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+          const table = document.createElement('table');
+          const head = document.createElement('thead');
+          const hr = document.createElement('tr');
+          for (const k of keys) {
+            const th = document.createElement('th');
+            th.textContent = k;
+            hr.append(th);
+          }
+          head.append(hr);
+          table.append(head);
+          const body = document.createElement('tbody');
+          for (const row of rows) {
+            const tr = document.createElement('tr');
+            for (const k of keys) {
+              const td = document.createElement('td');
+              td.textContent = format(row[k] ?? null);
+              tr.append(td);
+            }
+            body.append(tr);
+          }
+          table.append(body);
+          el('records').replaceChildren(table);
+          el('notice').textContent =
+            'Updated ' +
+            new Date().toLocaleTimeString() +
+            '. ' +
+            rows.length +
+            ' records shown. Limit: ' +
+            (nearby ? '100' : '200') +
+            '. Password hashes and session secrets are excluded. No editing or deletion is available.';
+          el('columns').textContent = JSON.stringify(data.columns || keys, null, 2);
+          el('indexes').textContent =
+            kind === 'mongo'
+              ? 'db.donors.getIndexes()\n\n' + JSON.stringify(data.indexes, null, 2)
+              : JSON.stringify(data.indexes, null, 2);
+          el('constraints').textContent =
+            kind === 'mongo'
+              ? 'Donor validation is defined in server/models.mjs with Mongoose. MongoDB has no installed collection-level validator or cross-database foreign keys.'
+              : kind === 'evidence'
+                ? 'Read-only JOIN result, not a stored SQL view. Open each source table to inspect its constraints and indexes.'
+                : JSON.stringify(data.constraints, null, 2);
+        } catch (e) {
+          if (ticket === generation) el('notice').textContent = e.message;
+        } finally {
+          if (ticket === generation) loading = false;
+        }
+      }
+      el('refresh').onclick = catalog;
+      el('reload').onclick = () => load(current.kind, current.name, current.nearby);
+      el('nearby').onclick = () => load('mongo', 'donors', true);
+      el('evidence').onclick = () => load('evidence', 'dispatch');
+      setInterval(() => {
+        if (el('live').checked && !loading && !document.hidden) {
+          catalog();
+          load(current.kind, current.name, current.nearby);
+        }
+      }, 5000);
+      catalog();
+      load('postgres', 'blood_bags');
+    </script>
+  </body>
+</html>

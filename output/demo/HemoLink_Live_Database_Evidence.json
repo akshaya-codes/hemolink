@@ -1,0 +1,190 @@
+{
+  "checked_at": "2026-10-21T06:10:49.424Z",
+  "health": {
+    "status": "ok",
+    "postgres": true,
+    "mongodb": true,
+    "application": "HemoLink",
+    "alerts": "simulation"
+  },
+  "before": {
+    "postgres": [
+      {
+        "name": "hospitals",
+        "count": 4
+      },
+      {
+        "name": "blood_bags",
+        "count": 76
+      },
+      {
+        "name": "requests",
+        "count": 8
+      },
+      {
+        "name": "audit_events",
+        "count": 92
+      },
+      {
+        "name": "alert_simulations",
+        "count": 29
+      },
+      {
+        "name": "app_users",
+        "count": 3
+      },
+      {
+        "name": "sessions",
+        "count": 2
+      },
+      {
+        "name": "schema_migrations",
+        "count": 1
+      }
+    ],
+    "mongo": [
+      {
+        "name": "donors",
+        "count": 65
+      }
+    ]
+  },
+  "steps": [
+    {
+      "action": "Receive two O-negative units through site API",
+      "before_bags": 76,
+      "after_bags": 78,
+      "response": {
+        "bags": [
+          {
+            "bag_id": 77,
+            "barcode": "BB-00C1F190-852",
+            "blood_type": "O-",
+            "collected_date": "2026-10-21",
+            "expiry_date": "2026-11-20",
+            "is_available": true,
+            "status": "available",
+            "created_at": "2026-10-21T06:10:49.793Z"
+          },
+          {
+            "bag_id": 78,
+            "barcode": "BB-ED74FCF3-584",
+            "blood_type": "O-",
+            "collected_date": "2026-10-21",
+            "expiry_date": "2026-11-20",
+            "is_available": true,
+            "status": "available",
+            "created_at": "2026-10-21T06:10:49.793Z"
+          }
+        ],
+        "count": 2
+      }
+    },
+    {
+      "action": "Dispatch one unit: stock + audit + request committed",
+      "request_id": 9,
+      "bags": [
+        {
+          "bag_id": 68,
+          "barcode": "BB-DEMO-0068",
+          "blood_type": "O-",
+          "collected_date": "2026-09-23",
+          "expiry_date": "2026-10-22",
+          "is_available": true,
+          "status": "available",
+          "created_at": "2026-10-08T17:18:40.290Z"
+        }
+      ],
+      "join_evidence": {
+        "request_id": "9",
+        "hospital": "CMC Vellore",
+        "blood_type": "O-",
+        "quantity_requested": 1,
+        "status": "dispatched",
+        "dispatched_audit_rows": 1,
+        "allocated_barcodes": "BB-DEMO-0068"
+      }
+    },
+    {
+      "action": "Insufficient stock: no partial dispatch; MongoDB matching after rollback",
+      "request_id": 10,
+      "outcome": "awaiting_donors",
+      "inventory_unchanged": true,
+      "donors_found": 8,
+      "radius_km": 10,
+      "join_evidence": {
+        "request_id": "10",
+        "hospital": "CMC Vellore",
+        "blood_type": "O-",
+        "quantity_requested": 100,
+        "status": "awaiting_donors",
+        "dispatched_audit_rows": 0,
+        "allocated_barcodes": ""
+      }
+    },
+    {
+      "action": "Create donor and change availability through site API",
+      "donor_id": "6ad8576a2476bc48a74919ae",
+      "name": "DBMS Viva Demo 21 Oct 2026",
+      "before_available": true,
+      "after_available": false,
+      "excluded_from_nearby": true
+    }
+  ],
+  "routes": {
+    "/auth/me": 200,
+    "/dashboard": 200,
+    "/inventory": 200,
+    "/bags": 200,
+    "/donors": 200,
+    "/hospitals": 200,
+    "/requests": 200,
+    "/audit": 200,
+    "/reports": 200,
+    "/alerts": 200
+  },
+  "after": {
+    "postgres": [
+      {
+        "name": "hospitals",
+        "count": 4
+      },
+      {
+        "name": "blood_bags",
+        "count": 78
+      },
+      {
+        "name": "requests",
+        "count": 10
+      },
+      {
+        "name": "audit_events",
+        "count": 95
+      },
+      {
+        "name": "alert_simulations",
+        "count": 29
+      },
+      {
+        "name": "app_users",
+        "count": 3
+      },
+      {
+        "name": "sessions",
+        "count": 2
+      },
+      {
+        "name": "schema_migrations",
+        "count": 1
+      }
+    ],
+    "mongo": [
+      {
+        "name": "donors",
+        "count": 66
+      }
+    ]
+  },
+  "viewer_checks": "All 8 SQL table views, MongoDB documents, nearby query, dispatch JOIN, SQL DATE labels",
+  "complete": true
+}

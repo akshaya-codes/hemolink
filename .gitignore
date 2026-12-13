@@ -1,0 +1,24 @@
+node_modules/
+releases/
+dist/
+.env
+.local/
+.qa/
+coverage/
+*.log
+__pycache__/
+tmp/
+
+# Academic submission material (not part of the public source)
+output/submission/
+output/pdf/
+output/*.zip
+docs/PROJECT_REPORT.md
+docs/REVIEW_1.md
+docs/HEMOLINK_DBMS_VIVA_GUIDE.md
+docs/HEMOLINK_PRESENTATION_SCRIPT.md
+docs/viva-question-bank.txt
+scripts/build-viva-guide.py
+scripts/build-presentation-script.py
+scripts/package-documents.py
+.DS_Store

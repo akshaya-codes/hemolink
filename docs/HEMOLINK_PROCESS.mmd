@@ -1,0 +1,52 @@
+flowchart TD
+  START[Start PostgreSQL, MongoDB and Express] --> INIT[Initialize SQL schema and MongoDB indexes; seed empty stores]
+  INIT --> LOGIN[Sign in: verify scrypt password; create hashed-token SQL session]
+  LOGIN --> AUTH[API: session, role, origin, CSRF for writes and strict validation]
+  AUTH -->|Invalid or forbidden| ERROR[Return error; no business mutation]
+  AUTH --> MODULE{Choose workflow}
+  MODULE --> INV[Receive units; quarantine or release; expire stock]
+  INV --> INVTX[SQL transaction: update physical stock and insert audit; commit or rollback]
+  MODULE --> DONOR[Create or edit donor: Zod and Mongoose validation]
+  DONOR --> MONGO[(MongoDB donors: GeoJSON, consent, availability and nested health flags)]
+  MODULE --> HOSP[Admin hospital create or edit; preserve history]
+  HOSP --> SQL[(PostgreSQL relational tables)]
+  MODULE --> READ[History, reports, joins, aggregates and CSV exports]
+  SQL --> READ
+  MODULE --> DISPATCH[Validate active hospital; expire stale stock; persist request and unique retry key]
+  DISPATCH --> LOCK[Acquire per-request session advisory lock]
+  LOCK --> SAVED{Saved response exists?}
+  SAVED -->|Yes| REPLAY[Return saved response; no duplicate allocation]
+  SAVED -->|No| BEGIN[BEGIN; per-group transaction advisory lock; in-transaction expiry pass]
+  BEGIN --> FEFO[FEFO: SELECT earliest expiry; LIMIT quantity; FOR UPDATE]
+  FEFO --> ENOUGH{Enough unexpired exact-group bags?}
+  ENOUGH -->|Yes| WRITE[UPDATE bags to dispatched; INSERT dispensing audits; save final response]
+  WRITE --> COMMIT[COMMIT PostgreSQL allocation]
+  WRITE -->|Database failure| FAIL[ROLLBACK open transaction; preserve prior request; return error]
+  ENOUGH -->|No| ROLLBACK[ROLLBACK allocation; no partial dispatch]
+  ROLLBACK --> NEAR[MongoDB near query: exact group, available, consenting; 10 km]
+  MONGO -. GeoJSON and 2dsphere index .-> NEAR
+  NEAR --> EMPTY{Zero donors at 10 km?}
+  EMPTY -->|Yes| FAR[Repeat at 25 km]
+  EMPTY -->|No| MATCH[Save awaiting_donors response in PostgreSQL]
+  FAR --> RESULT[Save awaiting_donors or no_donors in PostgreSQL]
+  NEAR -->|MongoDB failure| UNAVAILABLE[Save matching_unavailable; stock unchanged; retry from history]
+  FAR -->|MongoDB failure| UNAVAILABLE
+  COMMIT --> REFRESH[Publish process-local SSE event; main site refetches]
+  INVTX --> REFRESH
+  DONOR --> REFRESH
+  HOSP --> REFRESH
+  MATCH --> REFRESH
+  RESULT --> REFRESH
+  UNAVAILABLE --> REFRESH
+  MATCH --> ALERT[Optional alert simulation: recheck current consent and availability]
+  ALERT --> LOG[Insert deduplicated PostgreSQL simulation log; no real message]
+  UNAVAILABLE --> RETRY[Retry matching: MongoDB search only; no stock reallocation]
+  RETRY --> NEAR
+  READ --> DISPLAY[Display current data or saved historical response]
+  REFRESH --> DISPLAY
+  SQL -. fixed reads .-> VIEWER[Read-only database browser: SQL tables, joins, constraints and indexes; MongoDB documents]
+  MONGO -. fixed reads .-> VIEWER
+  VIEWER --> POLL[Optional 5-second refresh while visible]
+  REPLAY --> CLEANUP[Finally release session lock and client]
+  REFRESH --> CLEANUP
+  FAIL --> CLEANUP

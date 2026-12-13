@@ -1,0 +1,8 @@
+node_modules
+dist
+.local
+.qa
+__pycache__
+releases
+pnpm-lock.yaml
+docs/*test-results.txt

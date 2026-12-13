@@ -1,0 +1,11 @@
+node_modules
+.git
+.local
+.qa
+releases
+output
+__pycache__
+.env
+dist
+docs/screenshots
+*.zip

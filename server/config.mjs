@@ -1,0 +1,11 @@
+import 'dotenv/config';
+export const config = {
+  port: Number(process.env.PORT || 8000),
+  host: process.env.HOST || '127.0.0.1',
+  databaseUrl: process.env.DATABASE_URL,
+  mongoUri: process.env.MONGODB_URI,
+  origin: process.env.APP_ORIGIN || 'http://localhost:8000',
+  secureCookie: process.env.COOKIE_SECURE === 'true',
+  expiryInterval: Number(process.env.EXPIRY_INTERVAL_MS || 60000),
+};
+export const BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
