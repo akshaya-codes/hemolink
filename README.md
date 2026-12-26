@@ -29,6 +29,8 @@ HemoLink brings physical blood-bank operations and donor discovery into one coor
 
 **Quick start:** Node.js 22+ and pnpm. Run `pnpm install`, then `pnpm dev`. See [section 12](#12-implementation-structure-and-execution-model) for database configuration.
 
+**Deploy:** `render.yaml` deploys the Docker image to Render with free-tier databases from Neon (PostgreSQL, use the *direct* connection string) and MongoDB Atlas. Set `DATABASE_URL`, `MONGODB_URI` and `APP_ORIGIN` (the public URL); the blueprint enables secure cookies, proxy-aware rate limiting and demo seeding.
+
 <details>
 <summary><b>📸 More screenshots</b></summary>
 

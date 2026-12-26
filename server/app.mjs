@@ -27,6 +27,7 @@ export function createApp({ pool, Donor, mongo, staticDir = resolve('dist'), all
   bus.setMaxListeners(200);
   const publish = (event, data) => bus.emit('change', { event, data });
   app.disable('x-powered-by');
+  if (config.trustProxy) app.set('trust proxy', config.trustProxy);
   app.use(
     helmet({
       contentSecurityPolicy: {
