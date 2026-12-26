@@ -35,7 +35,7 @@ Status: **Implemented + verified** means exercised by automated tests or the rec
 | Complete source / database setup / setup instructions      | Delivered                             | Repository, SQL schema, Mongo model, seed, README, launcher               |
 | Tests and workflow verification                            | Delivered                             | 8 unit + 25 integration passes, browser evidence                          |
 | Feature coverage / incomplete items identified             | Delivered                             | This file and README scope section                                        |
-| Review 1 and full report content                           | Delivered (Markdown)                  | ER/workflow diagrams, screenshots (report kept outside the repository)     |
+| Review 1 and full report content                           | Delivered (Markdown)                  | ER/workflow diagrams, screenshots (report kept outside the repository)    |
 | Word template formatting and page minima                   | Not delivered as a formatted artifact | No rendered/page-verified DOCX/PDF; Markdown content is editable          |
 
 ## Practical enhancements

@@ -32,11 +32,11 @@ HemoLink brings physical blood-bank operations and donor discovery into one coor
 <details>
 <summary><b>📸 More screenshots</b></summary>
 
-| | |
-|---|---|
-| ![Dispatch](docs/screenshots/02-dispatch-success.jpg) | ![Inventory](docs/screenshots/04-inventory.jpg) |
-| ![Donors](docs/screenshots/05-donors.jpg) | ![Requests](docs/screenshots/07-requests.jpg) |
-| ![Audit](docs/screenshots/08-audit.jpg) | ![Reports](docs/screenshots/11-reports.jpg) |
+|                                                             |                                                             |
+| ----------------------------------------------------------- | ----------------------------------------------------------- |
+| ![Dispatch](docs/screenshots/02-dispatch-success.jpg)       | ![Inventory](docs/screenshots/04-inventory.jpg)             |
+| ![Donors](docs/screenshots/05-donors.jpg)                   | ![Requests](docs/screenshots/07-requests.jpg)               |
+| ![Audit](docs/screenshots/08-audit.jpg)                     | ![Reports](docs/screenshots/11-reports.jpg)                 |
 | ![Mobile overview](docs/screenshots/12-mobile-overview.jpg) | ![Mobile dispatch](docs/screenshots/13-mobile-dispatch.jpg) |
 
 </details>
@@ -124,19 +124,19 @@ The solution deliberately divides responsibilities between a **transactional rel
                      Independent record refresh
 ```
 
-| Layer | Technology / mechanism | Role in HemoLink |
-|---|---|---|
-| Operational frontend | **React**, **Tailwind CSS** and custom styling | Responsive forms, cards, tables, filters, confirmation dialogs and role-dependent controls |
-| Backend/API | **Node.js**, **Express.js** | Routes, session handling, business logic, data validation, permission checks and service orchestration |
-| Relational database | **PostgreSQL** | Atomic blood-bag updates, hospitals, saved requests, audit trail, simulated alert logs and authentication metadata |
-| Document database | **MongoDB**, **Mongoose** | Donor profiles, nested information, availability/consent flags, geographic data and searches |
-| Geographic search | **GeoJSON Point**, **2dsphere index**, MongoDB `$near` | Search by distance from the requesting hospital |
-| Request validation | **Zod**, Mongoose validation and SQL constraints | Reject invalid incoming values and protect persisted records |
-| Concurrency safety | PostgreSQL transactions, advisory locks and `FOR UPDATE` | Avoid competing allocations and partial writes |
-| Live operational updates | **Server-Sent Events (SSE)** | Notify the main website to fetch current records after changes |
-| Independent DB inspection | Read-only browser with optional polling | View underlying data, index definitions, constraints and dispatch JOIN evidence |
-| Development/testing | **pnpm**, native database processes, automated unit/integration tests | Repeatable local builds and real-database validation |
-| Optional packaging | **Dockerfile** and **Docker Compose** definitions | Containerized architecture supplied, though Docker execution was not verified in the documented environment |
+| Layer                     | Technology / mechanism                                                | Role in HemoLink                                                                                                   |
+| ------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Operational frontend      | **React**, **Tailwind CSS** and custom styling                        | Responsive forms, cards, tables, filters, confirmation dialogs and role-dependent controls                         |
+| Backend/API               | **Node.js**, **Express.js**                                           | Routes, session handling, business logic, data validation, permission checks and service orchestration             |
+| Relational database       | **PostgreSQL**                                                        | Atomic blood-bag updates, hospitals, saved requests, audit trail, simulated alert logs and authentication metadata |
+| Document database         | **MongoDB**, **Mongoose**                                             | Donor profiles, nested information, availability/consent flags, geographic data and searches                       |
+| Geographic search         | **GeoJSON Point**, **2dsphere index**, MongoDB `$near`                | Search by distance from the requesting hospital                                                                    |
+| Request validation        | **Zod**, Mongoose validation and SQL constraints                      | Reject invalid incoming values and protect persisted records                                                       |
+| Concurrency safety        | PostgreSQL transactions, advisory locks and `FOR UPDATE`              | Avoid competing allocations and partial writes                                                                     |
+| Live operational updates  | **Server-Sent Events (SSE)**                                          | Notify the main website to fetch current records after changes                                                     |
+| Independent DB inspection | Read-only browser with optional polling                               | View underlying data, index definitions, constraints and dispatch JOIN evidence                                    |
+| Development/testing       | **pnpm**, native database processes, automated unit/integration tests | Repeatable local builds and real-database validation                                                               |
+| Optional packaging        | **Dockerfile** and **Docker Compose** definitions                     | Containerized architecture supplied, though Docker execution was not verified in the documented environment        |
 
 Eight ABO/Rh blood groups are represented: **A+, A−, B+, B−, AB+, AB−, O+ and O−**. Operational matching is **exact-group matching**; the application does not infer substitute transfusion compatibility.
 
@@ -200,17 +200,17 @@ The dashboard provides an at-a-glance view of the network:
 
 This central module contains:
 
-| Field or control | Function |
-|---|---|
-| Requesting hospital | Active hospital; its stored coordinates define the donor-search center |
-| Blood group | One exact ABO/Rh group |
-| Quantity | Whole number from **1 to 100** units |
-| Priority | **Emergency**, **Urgent**, or **Routine** — recorded as a label, not used as an automatic scheduling queue |
-| Coordination note | Optional operational note, up to **500 characters**; patient identifiers should not be included |
-| Availability strip | Current available units and next available expiry for the selected group |
-| Network inventory | Context about physical stock across groups |
-| Request and allocate | Submits the transactional allocation workflow |
-| Result panel | Displays successful bag allocation or shortage/donor-search results |
+| Field or control     | Function                                                                                                   |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Requesting hospital  | Active hospital; its stored coordinates define the donor-search center                                     |
+| Blood group          | One exact ABO/Rh group                                                                                     |
+| Quantity             | Whole number from **1 to 100** units                                                                       |
+| Priority             | **Emergency**, **Urgent**, or **Routine** — recorded as a label, not used as an automatic scheduling queue |
+| Coordination note    | Optional operational note, up to **500 characters**; patient identifiers should not be included            |
+| Availability strip   | Current available units and next available expiry for the selected group                                   |
+| Network inventory    | Context about physical stock across groups                                                                 |
+| Request and allocate | Submits the transactional allocation workflow                                                              |
+| Result panel         | Displays successful bag allocation or shortage/donor-search results                                        |
 
 A successful response includes **request identity, selected barcodes and expiry dates**. A shortage response includes **available-versus-requested quantities, rollback status, matching donors, distances, search radius and contact details** according to the viewer's permissions. The same result can be reopened from Request History.
 
@@ -229,12 +229,12 @@ Features include:
 - **Expiry processing:** automatically exclude previously expired stock; an administrator can also trigger a manual check.
 - **Export CSV:** export the full bag ledger, rather than only the rows currently filtered on screen.
 
-| Status | Eligible for dispatch? | Typical next action |
-|---|---|---|
-| `available` | Yes, while still within its valid expiry day | Quarantine or allocate |
-| `quarantined` | No | Release only while unexpired |
-| `dispatched` | No | Retain as historical evidence |
-| `expired` | No | Retain as historical evidence |
+| Status        | Eligible for dispatch?                       | Typical next action           |
+| ------------- | -------------------------------------------- | ----------------------------- |
+| `available`   | Yes, while still within its valid expiry day | Quarantine or allocate        |
+| `quarantined` | No                                           | Release only while unexpired  |
+| `dispatched`  | No                                           | Retain as historical evidence |
+| `expired`     | No                                           | Retain as historical evidence |
 
 Date calculations use **Asia/Kolkata**. A bag labeled with today's expiry remains eligible through the end of that calendar day; older available units are marked expired. Background expiry processing runs on an approximately **one-minute** schedule by default and is also considered during relevant stock operations. The system uses the **recorded label expiry**, not an assumed universal shelf life. The register displays up to **1,000** rows.
 
@@ -323,16 +323,16 @@ The second website has an independent local teaching purpose and does not inheri
 
 ### PostgreSQL tables
 
-| Table | Stored information | Notable relationships / role |
-|---|---|---|
-| `hospitals` | Hospital identity, address, contact, coordinates and active state | One hospital may have many requests |
-| `blood_bags` | Unique barcode, group, dates, status, availability | Physical-unit source of truth |
-| `requests` | Hospital, group, quantity, priority, retry key, status and saved response | Request outcomes and idempotent replay |
-| `audit_events` | Bag lifecycle event, timestamps, actor, request/hospital association | Traceability and prevention of duplicate dispensing |
-| `alert_simulations` | Request/donor pair, masked number, status and date | Simulated outreach logging and deduplication |
-| `app_users` | Application identities, roles and secured password information | Authentication and authorization |
-| `sessions` | User sessions and expirations | Server-side session tracking |
-| `schema_migrations` | Applied schema/version history | Repeatable database initialization |
+| Table               | Stored information                                                        | Notable relationships / role                        |
+| ------------------- | ------------------------------------------------------------------------- | --------------------------------------------------- |
+| `hospitals`         | Hospital identity, address, contact, coordinates and active state         | One hospital may have many requests                 |
+| `blood_bags`        | Unique barcode, group, dates, status, availability                        | Physical-unit source of truth                       |
+| `requests`          | Hospital, group, quantity, priority, retry key, status and saved response | Request outcomes and idempotent replay              |
+| `audit_events`      | Bag lifecycle event, timestamps, actor, request/hospital association      | Traceability and prevention of duplicate dispensing |
+| `alert_simulations` | Request/donor pair, masked number, status and date                        | Simulated outreach logging and deduplication        |
+| `app_users`         | Application identities, roles and secured password information            | Authentication and authorization                    |
+| `sessions`          | User sessions and expirations                                             | Server-side session tracking                        |
+| `schema_migrations` | Applied schema/version history                                            | Repeatable database initialization                  |
 
 The schema uses **primary and foreign keys, CHECK constraints, unique barcodes, composite references and partial/unique indexes** where appropriate. The `one_dispatch_per_bag` rule prevents more than one dispatch audit for a given physical unit. There is **no cross-database foreign key** linking PostgreSQL alert records to MongoDB donor documents; the application handles donor rechecks and records the relevant identifiers.
 
@@ -374,20 +374,20 @@ The **same retry key plus unchanged request** returns the saved outcome without 
 
 These are illustrative scenarios from the supplied project guides. **Seed counts and visible results can change as the application is used**, so they are not immutable expectations.
 
-| Scenario | Action | Expected behavior | Database evidence |
-|---|---|---|---|
-| Sufficient stock | Hospital requests a quantity that exists for an exact group | Earliest-expiring eligible bags are dispatched as one successful allocation | Request becomes `dispatched`; selected bag statuses change; one dispensing event per bag |
-| Duplicate submission | Resubmit the unchanged request with the same retry key | Original result is returned; no second deduction | Same request ID and selected barcodes; event count unchanged |
-| Shortage | Request more units than are available | Roll back allocation and search donors | No bags newly dispatched; zero dispensing events for the shortage request |
-| Nearby donor discovery | Available and consenting exact-group donor is close to the hospital | A donor lead appears within the 10 km search | MongoDB proximity query and saved `awaiting_donors` outcome |
-| Expanded donor discovery | No matching donor is within 10 km, but some are within 25 km | Radius expands once and returns more distant matches | Saved 25 km result and matching donor documents |
-| No donor match | No qualified contactable donor exists within 25 km | Save `no_donors` without stock deduction | Request outcome retained in PostgreSQL; no dispensing audits |
-| Matching service failure | Donor search fails after shortage rollback | Save `matching_unavailable`; permit a later discovery retry | Inventory remains unchanged |
-| Receipt | Receive one valid bag | New barcode and receipt audit are created | New `blood_bags` row and `received` audit event |
-| Quarantine/release | Hold and then release an unexpired bag | Availability toggles without changing bag identity | Same bag ID, status changes and corresponding audit events |
-| Validation | Submit a future collection date | Reject invalid receipt | No new physical unit committed |
-| Updated donor | Toggle availability or consent | Donor is included/excluded from fresh matches accordingly | Same MongoDB document ID; changed flags |
-| Simulated alerts | Record outreach twice for the same request/donor | Log once; do not send a message | Single deduplicated simulation record |
+| Scenario                 | Action                                                              | Expected behavior                                                           | Database evidence                                                                        |
+| ------------------------ | ------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Sufficient stock         | Hospital requests a quantity that exists for an exact group         | Earliest-expiring eligible bags are dispatched as one successful allocation | Request becomes `dispatched`; selected bag statuses change; one dispensing event per bag |
+| Duplicate submission     | Resubmit the unchanged request with the same retry key              | Original result is returned; no second deduction                            | Same request ID and selected barcodes; event count unchanged                             |
+| Shortage                 | Request more units than are available                               | Roll back allocation and search donors                                      | No bags newly dispatched; zero dispensing events for the shortage request                |
+| Nearby donor discovery   | Available and consenting exact-group donor is close to the hospital | A donor lead appears within the 10 km search                                | MongoDB proximity query and saved `awaiting_donors` outcome                              |
+| Expanded donor discovery | No matching donor is within 10 km, but some are within 25 km        | Radius expands once and returns more distant matches                        | Saved 25 km result and matching donor documents                                          |
+| No donor match           | No qualified contactable donor exists within 25 km                  | Save `no_donors` without stock deduction                                    | Request outcome retained in PostgreSQL; no dispensing audits                             |
+| Matching service failure | Donor search fails after shortage rollback                          | Save `matching_unavailable`; permit a later discovery retry                 | Inventory remains unchanged                                                              |
+| Receipt                  | Receive one valid bag                                               | New barcode and receipt audit are created                                   | New `blood_bags` row and `received` audit event                                          |
+| Quarantine/release       | Hold and then release an unexpired bag                              | Availability toggles without changing bag identity                          | Same bag ID, status changes and corresponding audit events                               |
+| Validation               | Submit a future collection date                                     | Reject invalid receipt                                                      | No new physical unit committed                                                           |
+| Updated donor            | Toggle availability or consent                                      | Donor is included/excluded from fresh matches accordingly                   | Same MongoDB document ID; changed flags                                                  |
+| Simulated alerts         | Record outreach twice for the same request/donor                    | Log once; do not send a message                                             | Single deduplicated simulation record                                                    |
 
 **Documented sample values:** A fresh seeded dataset originally contained **70 physical bags** (68 available, one expired, one quarantined), **four hospitals**, and **64 synthetic donor profiles**, of which **56** were initially available and consenting. In an original example, a two-unit O− request selected the two earliest-expiring bags from three available units, leaving one. A subsequent shortage request preserved that remaining unit. A separate saved AB− example at CMC Vellore found seven profiles approximately **16.76 km** away after expanding the radius to 25 km. These figures describe known sample states, not guaranteed results after later demonstrations.
 
@@ -395,10 +395,10 @@ These are illustrative scenarios from the supplied project guides. **Seed counts
 
 HemoLink includes three seeded **demonstration roles**:
 
-| Role | Typical permissions |
-|---|---|
-| **Admin** | All application modules, including hospital maintenance and manual expiry processing |
-| **Staff** | Operational dispatch, inventory updates, donor management, history and simulated alerts; excludes administrator-only actions |
+| Role       | Typical permissions                                                                                                                |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Admin**  | All application modules, including hospital maintenance and manual expiry processing                                               |
+| **Staff**  | Operational dispatch, inventory updates, donor management, history and simulated alerts; excludes administrator-only actions       |
 | **Viewer** | Read-only inspection; cannot allocate, receive stock or edit donor records; phone numbers masked and health-review details omitted |
 
 Controls are enforced **server-side**, not merely by hiding buttons. The security implementation includes:
@@ -435,22 +435,22 @@ A displayed historical response is a saved snapshot. A current bag status, donor
 
 The project is organized around a React frontend, Express business services, relational schema, MongoDB models, seeding/launcher scripts, tests and review documentation.
 
-| Location | Responsibility |
-|---|---|
-| `src/` and `public/` | React screens, API calls, navigation, components, assets and styling |
-| `src/api.js` | Frontend-to-backend API requests |
-| `server/` | Express routes, session/role checks, validation, inventory, donor and request services |
-| `server/dispatch.mjs` | Core allocation transaction, locking, FEFO, audit, rollback and saved response logic |
-| `server/matching.mjs` | Donor proximity matching and filtering |
-| `server/models.mjs` | MongoDB donor model definitions |
-| `database/schema.sql` | Relational tables, keys, indexes and integrity constraints |
-| `database/review-demo.sql` | Explanatory SQL examples for DBMS review |
-| `database/review-demo.mongodb.js` | Illustrative MongoDB query examples |
-| `scripts/` | Seed logic, migration/startup utilities, isolated test tools and packaging support |
-| `tests/` | Unit and integration tests |
-| `docs/` | Architecture notes, API documentation, verification evidence and project reports |
-| `Dockerfile` and `compose.yaml` | Optional container deployment definitions |
-| `pnpm-lock.yaml` | Locked dependency resolution |
+| Location                          | Responsibility                                                                         |
+| --------------------------------- | -------------------------------------------------------------------------------------- |
+| `src/` and `public/`              | React screens, API calls, navigation, components, assets and styling                   |
+| `src/api.js`                      | Frontend-to-backend API requests                                                       |
+| `server/`                         | Express routes, session/role checks, validation, inventory, donor and request services |
+| `server/dispatch.mjs`             | Core allocation transaction, locking, FEFO, audit, rollback and saved response logic   |
+| `server/matching.mjs`             | Donor proximity matching and filtering                                                 |
+| `server/models.mjs`               | MongoDB donor model definitions                                                        |
+| `database/schema.sql`             | Relational tables, keys, indexes and integrity constraints                             |
+| `database/review-demo.sql`        | Explanatory SQL examples for DBMS review                                               |
+| `database/review-demo.mongodb.js` | Illustrative MongoDB query examples                                                    |
+| `scripts/`                        | Seed logic, migration/startup utilities, isolated test tools and packaging support     |
+| `tests/`                          | Unit and integration tests                                                             |
+| `docs/`                           | Architecture notes, API documentation, verification evidence and project reports       |
+| `Dockerfile` and `compose.yaml`   | Optional container deployment definitions                                              |
+| `pnpm-lock.yaml`                  | Locked dependency resolution                                                           |
 
 ### Execution and persistence
 
