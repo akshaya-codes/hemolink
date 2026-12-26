@@ -2,9 +2,11 @@
 
 **A full-stack academic database management system for traceable blood inventory, emergency hospital dispatch, and location-aware donor coordination.**
 
+**[Live demo →](https://hemolink-iu68.onrender.com)** Use the one-click Admin, Staff or Viewer demo login. It runs on a free tier, so the first load after a quiet spell can take up to a minute. All records are synthetic.
+
 HemoLink brings physical blood-bank operations and donor discovery into one coordinated workflow. Its primary goal is to maintain an accurate, auditable register of individual blood units while giving hospitals a structured response when the required stock is unavailable. The project includes **two complementary web interfaces**: an operational application for authorized users and a **read-only database exploration interface** that exposes the underlying PostgreSQL and MongoDB records for learning, demonstration, and verification.
 
-> **Project status:** The core application was implemented and locally verified with real PostgreSQL and MongoDB processes. The documented verification run on **17 October 2026** passed **33 automated tests (8 unit and 25 integration tests)**. This is an academic prototype using synthetic demonstration records, not a deployed or clinically certified blood-transfusion service. Donor alerts are simulations; no messages are sent to donors.
+> **Project status:** The core application was implemented and locally verified with real PostgreSQL and MongoDB processes. The documented verification run on **17 October 2026** passed **33 automated tests (8 unit and 25 integration tests)**. This is an academic prototype using synthetic demonstration records, not a clinically certified blood-transfusion service; the public demo is for evaluation only. Donor alerts are simulations; no messages are sent to donors.
 
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
