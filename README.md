@@ -140,7 +140,7 @@ The solution deliberately divides responsibilities between a **transactional rel
 | Live operational updates  | **Server-Sent Events (SSE)**                                          | Notify the main website to fetch current records after changes                                                     |
 | Independent DB inspection | Read-only browser with optional polling                               | View underlying data, index definitions, constraints and dispatch JOIN evidence                                    |
 | Development/testing       | **pnpm**, native database processes, automated unit/integration tests | Repeatable local builds and real-database validation                                                               |
-| Optional packaging        | **Dockerfile** and **Docker Compose** definitions                     | Containerized architecture supplied, though Docker execution was not verified in the documented environment        |
+| Optional packaging        | **Dockerfile** and **Docker Compose** definitions                     | The Dockerfile builds and runs the public demo on Render; Docker Compose was not verified                          |
 
 Eight ABO/Rh blood groups are represented: **A+, A−, B+, B−, AB+, AB−, O+ and O−**. Operational matching is **exact-group matching**; the application does not infer substitute transfusion compatibility.
 
@@ -452,7 +452,7 @@ The project is organized around a React frontend, Express business services, rel
 | `database/review-demo.mongodb.js` | Illustrative MongoDB query examples                                                    |
 | `scripts/`                        | Seed logic, migration/startup utilities, isolated test tools and packaging support     |
 | `tests/`                          | Unit and integration tests                                                             |
-| `docs/`                           | Architecture notes, API documentation, verification evidence and project reports       |
+| `docs/`                           | Architecture notes, API documentation, guides and verification evidence                |
 | `Dockerfile` and `compose.yaml`   | Optional container deployment definitions                                              |
 | `pnpm-lock.yaml`                  | Locked dependency resolution                                                           |
 
@@ -474,9 +474,9 @@ pnpm test
 pnpm test:integration
 ```
 
-When targeting existing provisioned database servers, the corresponding initialization/startup commands are `pnpm db:init`, `pnpm db:seed` and `pnpm start`, with connection details supplied through environment configuration. Relevant settings include **`DATABASE_URL`, `MONGODB_URI`, `PORT`, `HOST`, `APP_ORIGIN`, `COOKIE_SECURE`, `EXPIRY_INTERVAL_MS` and `DEMO_SEED`**. The documented external versions are **PostgreSQL 18** and **MongoDB 7.0**.
+When targeting existing provisioned database servers, the corresponding initialization/startup commands are `pnpm db:init`, `pnpm db:seed` and `pnpm start`, with connection details supplied through environment configuration. Relevant settings include **`DATABASE_URL`, `MONGODB_URI`, `PORT`, `HOST`, `APP_ORIGIN`, `COOKIE_SECURE`, `TRUST_PROXY`, `EXPIRY_INTERVAL_MS` and `DEMO_SEED`**. The documented external versions are **PostgreSQL 18** and **MongoDB 7.0**.
 
-Docker Compose definitions provide application and database services, persistent volumes, health checks and dependencies, but **Docker runtime execution was not verified** in the documented environment. Optional source packaging excludes dependencies, transient build output and local persistent databases while retaining the source, schema, tests and documentation.
+The **Dockerfile** is used in production: `render.yaml` builds it and runs the public demo on Render against Neon PostgreSQL and MongoDB Atlas. Docker Compose definitions provide application and database services, persistent volumes, health checks and dependencies, but **Compose execution was not verified**. Optional source packaging excludes dependencies, transient build output and local persistent databases while retaining the source, schema, tests and documentation.
 
 ## 13. Testing and verification
 
